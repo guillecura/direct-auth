@@ -1,6 +1,6 @@
 // swift-tools-version: 6.0
 // The Swift client of direct-auth (clients/swift): add this repository in Xcode or as
-// .package(url: "https://github.com/guillecura/direct-auth", from: "0.1.0").
+// .package(url: "https://github.com/guillecura/direct-auth", from: "0.1.1").
 import PackageDescription
 
 let package = Package(

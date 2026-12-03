@@ -358,7 +358,7 @@ The session is kept in the Keychain (this device only), `auth.changes()` streams
 
 ### Android
 
-JitPack: `maven("https://jitpack.io")` in the repositories, and `implementation("com.github.guillecura:direct-auth:0.1.0")`.
+JitPack: `maven("https://jitpack.io")` in the repositories, and `implementation("com.github.guillecura:direct-auth:v0.1.1")`.
 
 ```kotlin
 val auth = DirectAuth(context, "https://api.example.com/auth")
@@ -476,7 +476,7 @@ swift test                  # the Swift client
 cd clients/android && ./gradlew testDebugUnitTest   # the Android client (JDK 17 and the Android SDK)
 ```
 
-A release is a version in `package.json` (and the Kotlin line above) and a `vX.Y.Z` tag pushed: [the release workflow](.github/workflows/release.yml) publishes to npm with provenance, and Swift Package Manager and JitPack read the tag.
+A release is a version in `package.json` (and the Kotlin line above) and a `vX.Y.Z` tag pushed: [the release workflow](.github/workflows/release.yml) stages it on npm with provenance, for the owner to approve on npmjs.com (or `npm stage approve` with 2FA), and Swift Package Manager and JitPack read the tag.
 
 ## Credits
 

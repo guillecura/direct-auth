@@ -1,6 +1,6 @@
 {
   "name": "direct-auth",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sign-in from your own backend: Sign in with Apple (with revocation), Google, GitHub, email and SMS codes and passkeys, checked with WebCrypto, with accounts and rotating sessions on SQLite, Postgres (Supabase, Neon) or Cloudflare D1, and an OIDC issuer Supabase's Third-Party Auth trusts. Zero dependencies; Deno, Node, Bun, Workers. Clients for iOS (Swift), Android (Kotlin) and the web.",
   "keywords": [
     "apple",
