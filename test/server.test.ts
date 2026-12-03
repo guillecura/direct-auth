@@ -484,8 +484,17 @@ test("GitHub: a GitHub that never answers fails the sign-in after the wait; with
   const { createAuth } = await import("../src/auth.ts");
   const { github } = await import("../src/providers/github.ts");
   const { fakeGitHub } = await import("./helpers.ts");
+  // A fetch that never answers, holding the event loop the way a real one's socket does: AbortSignal.timeout's timer
+  // doesn't hold it in Node, so without this the loop empties before the abort and the test is cancelled (Node 22).
   const silent = ((_url: string, init: RequestInit = {}) =>
-    new Promise((_resolve, reject) => init.signal?.addEventListener("abort", () => reject(init.signal!.reason)))) as unknown as typeof fetch;
+    new Promise((_resolve, reject) => {
+      if (!init.signal) return reject(new Error("no signal: nothing would stop the wait"));
+      const socket = setInterval(() => {}, 60_000);
+      init.signal.addEventListener("abort", () => {
+        clearInterval(socket);
+        reject(init.signal!.reason);
+      });
+    })) as unknown as typeof fetch;
   const started = Date.now();
   assert.deepEqual(await github({ clientId: "c", clientSecret: "s", fetch: silent, timeoutMs: 50 }).exchange({ code: "x" }), { ok: false, reason: "github_unavailable" });
   assert.ok(Date.now() - started < 2000);
