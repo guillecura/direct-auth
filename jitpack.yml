@@ -1,0 +1,5 @@
+# JitPack builds the Android client (clients/android) from this repository's tags: com.github.guillecura:direct-auth:<tag>
+jdk:
+  - openjdk17
+install:
+  - cd clients/android && ./gradlew publishToMavenLocal -Pversion=$VERSION --console=plain

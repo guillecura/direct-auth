@@ -1,0 +1,16 @@
+name = "auth"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# npx wrangler d1 create auth   → paste its database_id here
+[[d1_databases]]
+binding = "DB"
+database_name = "auth"
+database_id = "REPLACE-WITH-YOUR-DATABASE-ID"
+
+# Clears spent codes and old counters.
+[triggers]
+crons = ["17 * * * *"]
+
+# The keys, as secrets (npx direct-auth init uploads them):
+#   DIRECT_AUTH_ISSUER, DIRECT_AUTH_SIGNING_KEYS, APPLE_*, GOOGLE_CLIENT_IDS, MAIL_*, SMS_*

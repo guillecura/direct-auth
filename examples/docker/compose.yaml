@@ -1,0 +1,21 @@
+# docker compose up -d, with the .env `npx direct-auth init` wrote beside this file. The proxy in front routes
+# https://api.example.com/auth to auth:8787.
+services:
+  auth:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://auth:${POSTGRES_PASSWORD}@db:5432/auth
+    depends_on: [db]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8787:8787"]
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: auth
+      POSTGRES_DB: auth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [db:/var/lib/postgresql/data]
+    restart: unless-stopped
+volumes:
+  db:
