@@ -464,6 +464,13 @@ npx direct-auth skill --dir .agents/skills  # another agent's folder
 
 `init` and `app` offer it as their last step. With the [skills CLI](https://github.com/vercel-labs/skills), from this repository: `npx skills add guillecura/direct-auth`. Other agents can read the same file, or this README at `node_modules/direct-auth/README.md`.
 
+In Claude Code it is also a plugin, from [Whitebear's marketplace](https://github.com/guillecura/skills), which follows each release:
+
+```
+/plugin marketplace add guillecura/skills
+/plugin install direct-auth@whitebear
+```
+
 ## Develop
 
 ```sh
