@@ -69,7 +69,7 @@ Delete the export files after the move: they hold hashes and addresses.
 
 | Runtime | Server | Database |
 | --- | --- | --- |
-| Supabase Edge Functions, Deno | `createAuthServer` from `npm:direct-auth@0`, `Deno.serve(server.fetch)` | `npm:direct-auth@0/postgres` with postgres.js |
+| Supabase Edge Functions, Deno | `createAuthServer` from `npm:direct-auth@0.1.1`, `Deno.serve(server.fetch)` | `npm:direct-auth@0.1.1/postgres` with postgres.js |
 | Node, Bun (a VPS, Docker) | `serve(server)` from `direct-auth/node` | `direct-auth/sqlite` or `direct-auth/postgres` |
 | Cloudflare Workers | `server.fetch` | `direct-auth/d1` |
 | Browser | `createAuthClient` from `direct-auth/client` | |

@@ -102,8 +102,8 @@ supabase functions deploy auth --no-verify-jwt
 ```ts
 // supabase/functions/auth/index.ts
 import postgres from "npm:postgres@3";
-import { authFromEnv, createAuthServer } from "npm:direct-auth@0";
-import { postgresJsSql } from "npm:direct-auth@0/postgres";
+import { authFromEnv, createAuthServer } from "npm:direct-auth@0.1.1";
+import { postgresJsSql } from "npm:direct-auth@0.1.1/postgres";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false });
 const server = await createAuthServer({ sql: postgresJsSql(sql), ...authFromEnv(Deno.env.toObject()) });
