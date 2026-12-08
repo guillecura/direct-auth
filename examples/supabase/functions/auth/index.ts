@@ -5,8 +5,8 @@
 // dashboard under Authentication > Third-Party Auth, so the project's Data API and auth.uid() trust its tokens.
 // The tables go in the project's own Postgres (auth_users, auth_identities…), beside the app's.
 import postgres from "npm:postgres@3";
-import { authFromEnv, createAuthServer } from "npm:direct-auth@0.1.1";
-import { postgresJsSql } from "npm:direct-auth@0.1.1/postgres";
+import { authFromEnv, createAuthServer } from "npm:direct-auth@0.1.2";
+import { postgresJsSql } from "npm:direct-auth@0.1.2/postgres";
 
 // The pooler takes no prepared statements.
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false });

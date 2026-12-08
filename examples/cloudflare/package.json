@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
-  "dependencies": { "direct-auth": "^0.1.1" },
+  "dependencies": { "direct-auth": "^0.1.2" },
   "devDependencies": { "wrangler": "^4.0.0" }
 }
